@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "orders": {
+      ".read": "auth != null && auth.uid === 'REPLACE_WITH_ADMIN_UID'",
+      "$orderId": {
+        ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.uid === 'REPLACE_WITH_ADMIN_UID')",
+        ".validate": "newData.hasChildren(['orderId','createdAt','customer','table','items','subtotal','tax','total','paymentMethod','paymentStatus','status'])",
+        "customer": {
+          ".validate": "newData.hasChildren(['name','phone'])"
+        }
+      }
+    }
+  }
+}
